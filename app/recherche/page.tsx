@@ -2,7 +2,7 @@
 
 import { useState, useMemo, useEffect } from 'react'
 import { useSearchParams } from 'next/navigation'
-import { entreprises, getVilles, getSecteurs } from '@/lib/data'
+import { entreprises, getSecteurs } from '@/lib/data'
 import { Entreprise, Region } from '@/types'
 import EntrepriseCard from '@/components/EntrepriseCard'
 import SearchBar from '@/components/SearchBar'
@@ -15,22 +15,20 @@ const REGIONS: { value: Region; label: string }[] = [
 
 function SearchContent() {
   const searchParams = useSearchParams()
-  const initialQ = searchParams.get('q') || ''
-  const initialSecteur = searchParams.get('secteur') || ''
-  const initialRegion = (searchParams.get('region') || '') as Region | ''
+  const initialQ = searchParams?.get('q') || ''
+  const initialSecteur = searchParams?.get('secteur') || ''
+  const initialRegion = (searchParams?.get('region') || '') as Region | ''
 
   const [search, setSearch] = useState(initialQ)
-  const [ville, setVille] = useState('')
   const [secteur, setSecteur] = useState(initialSecteur)
   const [region, setRegion] = useState<Region | ''>(initialRegion)
 
   useEffect(() => {
-    setSearch(searchParams.get('q') || '')
-    setSecteur(searchParams.get('secteur') || '')
-    setRegion((searchParams.get('region') || '') as Region | '')
+    setSearch(searchParams?.get('q') || '')
+    setSecteur(searchParams?.get('secteur') || '')
+    setRegion((searchParams?.get('region') || '') as Region | '')
   }, [searchParams])
 
-  const villes = getVilles()
   const secteurs = getSecteurs()
 
   const filtered: Entreprise[] = useMemo(() => {
@@ -51,16 +49,12 @@ function SearchContent() {
       result = result.filter(e => e.region === region)
     }
 
-    if (ville) {
-      result = result.filter(e => e.ville === ville)
-    }
-
     if (secteur) {
       result = result.filter(e => e.secteur === secteur)
     }
 
     return result
-  }, [search, region, ville, secteur])
+  }, [search, region, secteur])
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
@@ -85,16 +79,6 @@ function SearchContent() {
           <option value="">Toutes les régions</option>
           {REGIONS.map(r => (
             <option key={r.value} value={r.value}>{r.label}</option>
-          ))}
-        </select>
-        <select
-          value={ville}
-          onChange={e => setVille(e.target.value)}
-          className="flex-1 px-4 py-3 border border-gray-200 rounded-xl bg-white text-gray-700 focus:outline-none focus:ring-2 focus:ring-green-500 text-sm"
-        >
-          <option value="">Toutes les villes</option>
-          {villes.map(v => (
-            <option key={v} value={v}>{v}</option>
           ))}
         </select>
         <select

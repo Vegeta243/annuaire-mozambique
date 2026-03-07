@@ -1,7 +1,6 @@
 ﻿import type { Metadata } from 'next'
 import Link from 'next/link'
-import { entreprises, getVilles, getSecteurs, getStats } from '@/lib/data'
-import VilleCard from '@/components/VilleCard'
+import { entreprises, getSecteurs, getStats } from '@/lib/data'
 import EntrepriseCard from '@/components/EntrepriseCard'
 import RegionCard from '@/components/RegionCard'
 import HeroSearch from './HeroSearch'
@@ -13,7 +12,6 @@ export const metadata: Metadata = {
 }
 
 export default function HomePage() {
-  const villes = getVilles()
   const secteurs = getSecteurs()
   const stats = getStats()
   const recentEntreprises = entreprises.slice(-6)
@@ -27,10 +25,10 @@ export default function HomePage() {
             Trouvez les entreprises du Mozambique
           </h1>
           <p className="text-green-100 text-lg mb-8">
-            {stats.total}+ entreprises répertoriées dans {stats.provinces} provinces et {stats.villes} villes
+            {stats.total}+ entreprises répertoriées dans {stats.provinces} provinces du Mozambique
           </p>
           <HeroSearch />
-          <div className="grid grid-cols-4 gap-6 mt-10 max-w-lg mx-auto">
+          <div className="grid grid-cols-3 gap-6 mt-10 max-w-lg mx-auto">
             <div className="text-center">
               <div className="text-3xl font-bold">{stats.total}</div>
               <div className="text-green-200 text-sm mt-1">Entreprises</div>
@@ -38,10 +36,6 @@ export default function HomePage() {
             <div className="text-center">
               <div className="text-3xl font-bold">{stats.provinces}</div>
               <div className="text-green-200 text-sm mt-1">Provinces</div>
-            </div>
-            <div className="text-center">
-              <div className="text-3xl font-bold">{stats.villes}</div>
-              <div className="text-green-200 text-sm mt-1">Villes</div>
             </div>
             <div className="text-center">
               <div className="text-3xl font-bold">{stats.secteurs}</div>
@@ -63,33 +57,6 @@ export default function HomePage() {
           {(['Sul', 'Centro', 'Norte'] as const).map(r => (
             <RegionCard key={r} region={r} />
           ))}
-        </div>
-      </section>
-
-      {/* Villes */}
-      <section className="bg-white border-y border-gray-100 py-14 px-4">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex items-center justify-between mb-6">
-            <h2 className="text-2xl font-bold text-gray-900">Parcourir par ville</h2>
-            <Link href="/carte" className="text-green-600 hover:text-green-700 font-medium text-sm">
-              Voir la carte →
-            </Link>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-            {villes.slice(0, 12).map(ville => (
-              <VilleCard key={ville} ville={ville} />
-            ))}
-          </div>
-          {villes.length > 12 && (
-            <div className="text-center mt-6">
-              <Link
-                href="/carte"
-                className="text-green-600 hover:text-green-700 font-medium text-sm"
-              >
-                + {villes.length - 12} villes supplémentaires →
-              </Link>
-            </div>
-          )}
         </div>
       </section>
 
