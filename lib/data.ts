@@ -62,6 +62,11 @@ export const getSecteurColor = (secteur: string): string => {
     'Industrie & Manufacture': 'bg-slate-100 text-slate-800',
     'Services juridiques & Conseil': 'bg-violet-100 text-violet-800',
     'Pêche & Aquaculture': 'bg-sky-100 text-sky-800',
+    'Automobile & Mobilité': 'bg-zinc-100 text-zinc-800',
+    'Technologies & IT': 'bg-pink-100 text-pink-800',
+    'Médias & Communication': 'bg-fuchsia-100 text-fuchsia-800',
+    'ONG & International': 'bg-teal-100 text-teal-800',
+    'Sécurité': 'bg-neutral-100 text-neutral-800',
   }
   return colors[secteur] || 'bg-gray-100 text-gray-800'
 }
