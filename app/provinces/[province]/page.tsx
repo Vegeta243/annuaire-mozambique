@@ -10,7 +10,7 @@ interface Props {
 }
 
 export async function generateStaticParams() {
-  return getProvinces().map(p => ({ province: encodeURIComponent(p.nom) }))
+  return getProvinces().map(p => ({ province: p.nom }))
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -95,7 +95,7 @@ export default function ProvincePage({ params }: Props) {
           {province.villes.map(ville => (
             <Link
               key={ville}
-              href={`/villes/${ville}`}
+              href={`/villes/${encodeURIComponent(ville)}`}
               className="px-4 py-2 rounded-full bg-green-50 text-green-700 text-sm font-medium hover:bg-green-100 transition-colors border border-green-200"
             >
               {ville}

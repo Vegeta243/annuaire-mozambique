@@ -46,7 +46,7 @@ export default function EntreprisePage({ params }: Props) {
           {entreprise.province}
         </Link>
         <span>/</span>
-        <Link href={`/villes/${entreprise.ville}`} className="hover:text-green-600 transition-colors">
+        <Link href={`/villes/${encodeURIComponent(entreprise.ville)}`} className="hover:text-green-600 transition-colors">
           {entreprise.ville}
         </Link>
         <span>/</span>
@@ -141,7 +141,7 @@ export default function EntreprisePage({ params }: Props) {
 
           {/* Back button */}
           <Link
-            href={`/villes/${entreprise.ville}`}
+            href={`/villes/${encodeURIComponent(entreprise.ville)}`}
             className="inline-flex items-center gap-2 text-sm text-gray-600 hover:text-green-600 transition-colors"
           >
             <ArrowLeft size={16} />

@@ -18,7 +18,7 @@ export default function VilleCard({ ville }: Props) {
   const gradient = villeGradients[ville] || 'from-gray-600 to-gray-800'
 
   return (
-    <Link href={`/villes/${ville}`} className="block group">
+    <Link href={`/villes/${encodeURIComponent(ville)}`} className="block group">
       <div
         className={`bg-gradient-to-br ${gradient} rounded-2xl shadow-lg p-8 flex flex-col justify-between min-h-[180px] transition-transform duration-200 group-hover:scale-105`}
       >
