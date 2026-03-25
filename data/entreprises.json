@@ -1,5 +1,21 @@
 [
   {
+    "id": "npl-srv-001",
+    "nom": "CAREBRIDGE INTERNATIONAL SERVICES, LDA",
+    "ville": "Nampula",
+    "province": "Nampula",
+    "region": "Norte",
+    "secteur": "Services",
+    "adresse": "RUA MACOMBRE, CIDADE DE NAMPULA",
+    "telephone": "+258 842599207/876299207",
+    "email": "",
+    "site_web": "",
+    "description": "Société de services basée à Nampula.",
+    "taille": "PME",
+    "annee_creation": 2026,
+    "employes": "11-50"
+  },
+  {
     "id": "mtp-agr-001",
     "nom": "Agri-Montepuez – Sésame et Caju",
     "ville": "Montepuez",
