@@ -1,4 +1,4 @@
-[
+﻿[
   {
     "id": "npl-srv-001",
     "nom": "CAREBRIDGE INTERNATIONAL SERVICES, LDA",
@@ -7246,5 +7246,21 @@
     "taille": "PME",
     "annee_creation": 2008,
     "employes": "51-200"
+  },
+  {
+    "id": "cat-agr-001",
+    "nom": "DLAS Dzoca Lapera Agro Serviços",
+    "ville": "Catandica",
+    "province": "Manica",
+    "region": "Centro",
+    "secteur": "Agriculture & Agro-industrie",
+    "adresse": "Bairro 3 de fevereiro, Catandica, Bárue",
+    "telephone": "+258 84 863 6800",
+    "email": "",
+    "site_web": "",
+    "description": "Entreprise de services agro-industriels basée à Catandica, district de Bárue, province de Manica.",
+    "taille": "Petite entreprise",
+    "annee_creation": 2020,
+    "employes": "1-10"
   }
 ]
